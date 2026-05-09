@@ -1,0 +1,65 @@
+=== 基本信息 ===
+总行数：202
+数据行数：201
+
+=== 标题长度分析 ===
+平均长度：133.6
+最短：4, 最长：255
+
+=== 关键词统计 ===
+Eye: 30
+Cream: 21
+Hydrating: 18
+Lip: 15
+Face: 15
+Serum: 13
+Korean: 12
+Skincare: 12
+Balm: 9
+Official: 9
+Glow: 8
+Brightening: 7
+Collagen: 6
+Pore: 6
+NEW: 5
+
+=== 品牌统计 ===
+medicube: 12
+Dr.Melaxin: 4
+Hismile: 1
+
+=== 结构特征 ===
+含 [...] 的标题：30 (14.9%)
+含 | 的标题：43 (21.4%)
+
+=== TOP 30 商品 ===
+1. 商品名称
+2. Wonderskin WONDER BLADING Lip Stain Masque â Long-Lasting, Waterproof, Transfe
+3. 2-in-1 Electric Hair Removal Kit, USB-Rechargeable Bikini Shaver for Women, Biki
+4. Stimulating Scalp and Hair Balm, Shea Butter and Mango Butter Blend for Moisturi
+5. Goddvenus Spiky Slay Manga Lash Clusters With Spikes Pre-Spikes Wispy Cluster Ey
+6. BASK AND LATHER Scalp Stimulator Hair Growth Oil - Lightweight Rosemary & Mint B
+7. YCZ Neck-Eye Care Tightening & Revitalizing Set â Smooth Fine Lines, Firm & Hy
+8. PretiHom Fully Automatic Electric Curling Stick 32mm Large Curling Tool for Comf
+9. COLORGRAM NUDE BLUR TINT | K-Beauty Makeup | Soft Matte Lip Stain | Powdery Fini
+10. BASED Under Eye Elixir | Brightens, De-Puffs & Revitalizes Under Eyes | Simple, 
+11. [Dr.Melaxin Official] Radiant Blowout Routine Set | Dark Spot & Peeling Care for
+12. Velvetix Tanning Gel â 5.07oz Fast Tan Accelerator for Outdoor Use | Moisturiz
+13. Bitvae C1/C5/C6 Water Flosser for Teeth - Cordless Portable Oral Irrigator, Powe
+14. Lifter Gel Lip Gloss, Oil-in-Gel, 24H Hydration, Hyaluronic Acid, Reflective Shi
+15. Neutrogena Hydro Boost Tinted Lip Oil with Hyaluronic Acid in Light Pink Shade .
+16. 7D Waterproof Mascara - 24H Long Lasting Volume & Curl, Smudge-Proof Lift for Na
+17. [Wosado] Soft Magnetic Eyelashes All-in-One Box, Reusable, Glue-Free, Waterproof
+18. STTES Perfume 02 (The Long-Lasting Evolution of 602) - Eau De Perfume 100ml (3.4
+19. PHA 5% Exfoliating Lip Serum
+20. [medicube] Triple Collagen Cream (Collagen+Hyaluronic Acid+Niacinamide+Shea Butt
+21. [NEW] [medicube] Mix & Match Eye Serum Set | Brightening, Elasticity & Puffiness
+22. [TIRTIR Official] Mask Fit AI Filter Cushion Foundation l Full Size 0.63oz / 18g
+23. No.1 Hair Serum in Korea for Smooth & Shiny Hair | for Every Hair Type & Concern
+24. Peptide Eye Serum by Eight Saints Skincare - Cooling Rollerball Under Eye Serum 
+25. Fully automatic curling stick lazy curling tool electric rotary curler large cur
+26. ONENIGHT Bikini Trimmer for Women, Electric Shaver and Razor Rechargeable 2-in-1
+27. [medicube] Mix & Match Toner Pad Setã£ Pore, Use After Spot, Brightening Care f
+28. AiryCute LengthLock Collection | Lash Clusters Luna Glosa Viva Silvora Velure Fl
+29. Revita | Extra Strength Hair DENSITY Shampoo
+30. Beauty by Earth Self Tanner Body Lotion - Best Gradual Natural Bronzed Sunless H

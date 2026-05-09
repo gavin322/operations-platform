@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "description": "属性关键词库 - 材质、颜色、风格、型号等描述词",
+  "update_date": "2026-05-08",
+  "attribute_types": {
+    "material": {
+      "type_name": "材质",
+      "keywords": [
+        "silicone", "liquid silicone", "soft silicone",
+        "korean", "korean classic", "k-beauty",
+        "natural", "organic", "vegan",
+        "hypoallergenic", "dermatologist tested",
+        "paraben free", "sulfate free", "alcohol free"
+      ]
+    },
+    "color": {
+      "type_name": "颜色",
+      "keywords": [
+        "nude", "clear", "transparent",
+        "pink", "red", "black", "white",
+        "matte", "glossy", "shiny", "glow"
+      ]
+    },
+    "feature": {
+      "type_name": "特征",
+      "keywords": [
+        "waterproof", "long lasting", "long wear",
+        "fast absorbing", "non greasy", "non sticky",
+        "lightweight", "full coverage", "buildable",
+        "24h", "all day", "2-in-1", "3-in-1"
+      ]
+    },
+    "size_quantity": {
+      "type_name": "规格数量",
+      "keywords": [
+        "travel size", "mini", "full size",
+        "large", "extra large", "oversized",
+        "set of 2", "set of 3", "bundle", "pack"
+      ]
+    },
+    "suitable_for": {
+      "type_name": "适用肤质/发质",
+      "keywords": [
+        "for all skin types", "for sensitive skin",
+        "for dry skin", "for oily skin", "for combination skin",
+        "for damaged hair", "for curly hair", "for thin hair"
+      ]
+    }
+  }
+}

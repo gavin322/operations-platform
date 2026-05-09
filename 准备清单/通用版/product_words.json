@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "words": [
+    {
+      "word": "cream",
+      "frequency": 117
+    },
+    {
+      "word": "set",
+      "frequency": 113
+    },
+    {
+      "word": "oil",
+      "frequency": 110
+    },
+    {
+      "word": "kit",
+      "frequency": 104
+    },
+    {
+      "word": "serum",
+      "frequency": 89
+    },
+    {
+      "word": "gel",
+      "frequency": 71
+    },
+    {
+      "word": "spray",
+      "frequency": 64
+    },
+    {
+      "word": "mask",
+      "frequency": 61
+    },
+    {
+      "word": "stick",
+      "frequency": 47
+    },
+    {
+      "word": "treatment",
+      "frequency": 43
+    },
+    {
+      "word": "balm",
+      "frequency": 37
+    },
+    {
+      "word": "cleanser",
+      "frequency": 22
+    },
+    {
+      "word": "lipstick",
+      "frequency": 20
+    },
+    {
+      "word": "toner",
+      "frequency": 20
+    },
+    {
+      "word": "tint",
+      "frequency": 19
+    },
+    {
+      "word": "lotion",
+      "frequency": 19
+    },
+    {
+      "word": "patch",
+      "frequency": 14
+    },
+    {
+      "word": "essence",
+      "frequency": 7
+    },
+    {
+      "word": "mousse",
+      "frequency": 4
+    },
+    {
+      "word": "glo",
+      "frequency": 1
+    }
+  ]
+}

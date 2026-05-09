@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "description": "人群关键词库",
+  "update_date": "2026-05-08",
+  "audience_keywords": [
+    {"word": "for women", "category": "gender"},
+    {"word": "for men", "category": "gender"},
+    {"word": "unisex", "category": "gender"},
+    {"word": "for girls", "category": "age"},
+    {"word": "for boys", "category": "age"},
+    {"word": "for kids", "category": "age"},
+    {"word": "for infants", "category": "age"},
+    {"word": "for adults", "category": "age"},
+    {"word": "for teens", "category": "age"},
+    {"word": "for all skin types", "category": "skin"},
+    {"word": "for sensitive skin", "category": "skin"},
+    {"word": "for dry skin", "category": "skin"},
+    {"word": "for oily skin", "category": "skin"},
+    {"word": "for combination skin", "category": "skin"},
+    {"word": "for normal skin", "category": "skin"},
+    {"word": "pregnancy safe", "category": "special"}
+  ]
+}

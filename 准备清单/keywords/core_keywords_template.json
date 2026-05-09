@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "description": "核心关键词库 - 各品类的核心商品词",
+  "update_date": "2026-05-08",
+  "categories": {
+    "beauty_skincare": {
+      "category_name": "美妆护肤",
+      "core_keywords": [
+        {"word": "serum", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "cream", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "moisturizer", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "eye cream", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "face cream", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "lip balm", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "lipstick", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "lip gloss", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "toner", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "lotion", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "mask", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "sunscreen", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "cleanser", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "essence", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "oil", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "balm", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "gel", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "mousse", "priority": "low", "search_volume": 0, "competition": ""},
+        {"word": "tint", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "spray", "priority": "medium", "search_volume": 0, "competition": ""}
+      ]
+    },
+    "hair_care": {
+      "category_name": "头发护理",
+      "core_keywords": [
+        {"word": "shampoo", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "conditioner", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "hair oil", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "hair mask", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "serum", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "spray", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "balm", "priority": "low", "search_volume": 0, "competition": ""}
+      ]
+    },
+    "body_care": {
+      "category_name": "身体护理",
+      "core_keywords": [
+        {"word": "body lotion", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "body cream", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "body wash", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "body oil", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "scrub", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "butter", "priority": "medium", "search_volume": 0, "competition": ""}
+      ]
+    },
+    "tools_accessories": {
+      "category_name": "工具配件",
+      "core_keywords": [
+        {"word": "kit", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "set", "priority": "high", "search_volume": 0, "competition": ""},
+        {"word": "curler", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "straightener", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "remover", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "trimmer", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "shaver", "priority": "medium", "search_volume": 0, "competition": ""},
+        {"word": "brush", "priority": "medium", "search_volume": 0, "competition": ""}
+      ]
+    }
+  }
+}

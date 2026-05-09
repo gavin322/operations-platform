@@ -1,0 +1,80 @@
+{
+  "version": "1.0",
+  "description": "功效/卖点关键词库",
+  "update_date": "2026-05-08",
+  "benefits": {
+    "moisturizing": {
+      "category": "保湿",
+      "keywords": [
+        {"word": "hydrating", "compliant": true},
+        {"word": "moisturizing", "compliant": true},
+        {"word": "hydration", "compliant": true},
+        {"word": "moisture", "compliant": true},
+        {"word": "deep moisturizing", "compliant": true},
+        {"word": "intense hydration", "compliant": true}
+      ]
+    },
+    "brightening": {
+      "category": "提亮美白",
+      "keywords": [
+        {"word": "brightening", "compliant": true},
+        {"word": "glow", "compliant": true},
+        {"word": "radiance", "compliant": true},
+        {"word": "illuminating", "compliant": true},
+        {"word": "whitening", "compliant": "restricted", "note": "部分市场限制"},
+        {"word": "lightening", "compliant": "restricted", "note": "部分市场限制"}
+      ]
+    },
+    "anti_aging": {
+      "category": "抗衰紧致",
+      "keywords": [
+        {"word": "anti-aging", "compliant": true},
+        {"word": "firming", "compliant": true},
+        {"word": "lifting", "compliant": true},
+        {"word": "wrinkle", "compliant": true},
+        {"word": "elasticity", "compliant": true},
+        {"word": "collagen", "compliant": true}
+      ]
+    },
+    "repair_soothing": {
+      "category": "修护舒缓",
+      "keywords": [
+        {"word": "repair", "compliant": true},
+        {"word": "soothing", "compliant": true},
+        {"word": "calming", "compliant": true},
+        {"word": "barrier care", "compliant": true},
+        {"word": "skin barrier", "compliant": true},
+        {"word": "nourishing", "compliant": true}
+      ]
+    },
+    "cleansing_exfoliating": {
+      "category": "清洁去角质",
+      "keywords": [
+        {"word": "cleansing", "compliant": true},
+        {"word": "exfoliating", "compliant": true},
+        {"word": "pore", "compliant": true},
+        {"word": "deep clean", "compliant": true},
+        {"word": "purifying", "compliant": true},
+        {"word": "detox", "compliant": "restricted", "note": "需谨慎使用"}
+      ]
+    },
+    "protection": {
+      "category": "防护",
+      "keywords": [
+        {"word": "sun protection", "compliant": true},
+        {"word": "spf", "compliant": true},
+        {"word": "uv protection", "compliant": true},
+        {"word": "anti-pollution", "compliant": true},
+        {"word": "protect", "compliant": true}
+      ]
+    }
+  },
+  "ingredients": {
+    "popular": [
+      "collagen", "hyaluronic acid", "vitamin c", "vitamin e",
+      "niacinamide", "retinol", "ceramide", "centella",
+      "snail mucin", "green tea", "rosehip", "argan oil",
+      "pdrn", "nad", "egf", "peptide"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "length": {
+    "min": 40,
+    "max": 150,
+    "recommended": "60-80"
+  },
+  "capitalization": "title_case",
+  "separator": [
+    "|",
+    "-",
+    ","
+  ],
+  "max_repeated_words": 1
+}

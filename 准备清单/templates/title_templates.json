@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "description": "标题结构模板",
+  "update_date": "2026-05-08",
+  "title_templates": [
+    {
+      "id": "T001",
+      "name": "品牌 + 核心词模式",
+      "formula": "[Brand] + [Core Product] + [Attribute] + [Benefit] + [Audience]",
+      "example": "medicube Collagen Serum Hydrating Brightening Formula for Face",
+      "use_case": "有品牌授权的产品",
+      "character_count": "50-120",
+      "components": {
+        "brand": "可选，有授权时添加",
+        "core_product": "必填，1-2 个核心词",
+        "attribute": "可选，1-2 个属性词",
+        "benefit": "必填，2-3 个功效词",
+        "audience": "可选，1 个人群词"
+      }
+    },
+    {
+      "id": "T002",
+      "name": "核心词 + 属性模式",
+      "formula": "[Core Product] + [Attribute] + [Benefit] + [Audience]",
+      "example": "Face Serum Hydrating Brightening Formula for All Skin Types",
+      "use_case": "无品牌或白牌产品",
+      "character_count": "40-100",
+      "components": {
+        "core_product": "必填，1-2 个核心词",
+        "attribute": "可选，1-2 个属性词",
+        "benefit": "必填，2-3 个功效词",
+        "audience": "可选，1 个人群词"
+      }
+    },
+    {
+      "id": "T003",
+      "name": "兼容产品模式",
+      "formula": "[Attribute] + [Core Product] + for + [Brand/Product]",
+      "example": "Clear Soft Case Back Cover for iPhone 15 Pro Max",
+      "use_case": "周边/兼容类产品",
+      "character_count": "40-100",
+      "components": {
+        "attribute": "必填，材质/颜色等",
+        "core_product": "必填，产品词",
+        "for": "必填，介词",
+        "brand_product": "必填，兼容对象"
+      },
+      "important": "必须使用 for 或 Compatible for 介词，避免侵权"
+    },
+    {
+      "id": "T004",
+      "name": "套装组合模式",
+      "formula": "[Number] + [Product Type] + Set + [Benefit] + [Audience]",
+      "example": "3-Piece Skincare Set Hydrating Brightening Routine for Women",
+      "use_case": "套装/组合产品",
+      "character_count": "50-120",
+      "components": {
+        "number": "必填，套装件数",
+        "product_type": "必填，产品类型",
+        "set": "必填，set/bundle 等",
+        "benefit": "必填，2-3 个功效词",
+        "audience": "可选，1 个人群词"
+      }
+    },
+    {
+      "id": "T005",
+      "name": "新品标注模式",
+      "formula": "[NEW] + [Brand] + [Core Product] + [Benefit]",
+      "example": "[NEW] [medicube] PDRN Collagen Multi Balm Hydrating Repair",
+      "use_case": "新品上市",
+      "character_count": "50-100",
+      "components": {
+        "new_tag": "必填，[NEW] 标记",
+        "brand": "可选，有授权时添加",
+        "core_product": "必填，产品名",
+        "benefit": "必填，2-3 个功效词"
+      }
+    }
+  ],
+  "separator_usage": {
+    "pipe": {
+      "symbol": "|",
+      "usage": "用于分隔主要卖点模块",
+      "example": "Eye Serum | Brightens, De-Puffs & Revitalizes | For Under Eyes"
+    },
+    "dash": {
+      "symbol": "-",
+      "usage": "用于分隔产品名和详细说明",
+      "example": "Teeth Whitening Strips - 7/21 Sessions - Safe for Enamel"
+    },
+    "comma": {
+      "symbol": ",",
+      "usage": "用于分隔同一模块内的多个关键词",
+      "example": "Hydrating, Soothing, Repairing Formula"
+    }
+  },
+  "capitalization_rules": {
+    "title_case": "每个单词首字母大写",
+    "exceptions": "以下词小写：a, an, the, and, but, or, for, nor, on, at, to, by, in, of",
+    "acronyms": "缩写词全部大写，如 SPF, VIP, UV, HA"
+  },
+  "length_guidelines": {
+    "minimum": 40,
+    "maximum": 150,
+    "recommended": "60-80 字符（移动端友好）",
+    "note": "过短可能影响 SEO，过长可能影响展示效果"
+  }
+}

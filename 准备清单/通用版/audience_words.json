@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "words": [
+    {
+      "word": "women",
+      "frequency": 109
+    },
+    {
+      "word": "men",
+      "frequency": 77
+    },
+    {
+      "word": "unisex",
+      "frequency": 13
+    },
+    {
+      "word": "adults",
+      "frequency": 6
+    },
+    {
+      "word": "kids",
+      "frequency": 5
+    },
+    {
+      "word": "teens",
+      "frequency": 1
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "words": [
+    {
+      "word": "long",
+      "frequency": 149
+    },
+    {
+      "word": "lasting",
+      "frequency": 149
+    },
+    {
+      "word": "natural",
+      "frequency": 116
+    },
+    {
+      "word": "waterproof",
+      "frequency": 116
+    },
+    {
+      "word": "free",
+      "frequency": 110
+    },
+    {
+      "word": "daily",
+      "frequency": 86
+    },
+    {
+      "word": "korean",
+      "frequency": 75
+    },
+    {
+      "word": "gentle",
+      "frequency": 63
+    },
+    {
+      "word": "soft",
+      "frequency": 60
+    },
+    {
+      "word": "sensitive",
+      "frequency": 29
+    },
+    {
+      "word": "vitamin",
+      "frequency": 25
+    },
+    {
+      "word": "organic",
+      "frequency": 17
+    }
+  ]
+}

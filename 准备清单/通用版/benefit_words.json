@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "words": [
+    {
+      "word": "hydrating",
+      "frequency": 73
+    },
+    {
+      "word": "collagen",
+      "frequency": 63
+    },
+    {
+      "word": "moisturizing",
+      "frequency": 59
+    },
+    {
+      "word": "glow",
+      "frequency": 57
+    },
+    {
+      "word": "repair",
+      "frequency": 42
+    },
+    {
+      "word": "pore",
+      "frequency": 34
+    },
+    {
+      "word": "brightening",
+      "frequency": 33
+    },
+    {
+      "word": "soothing",
+      "frequency": 29
+    },
+    {
+      "word": "firming",
+      "frequency": 29
+    },
+    {
+      "word": "exfoliating",
+      "frequency": 28
+    },
+    {
+      "word": "whitening",
+      "frequency": 26
+    },
+    {
+      "word": "nourishing",
+      "frequency": 23
+    },
+    {
+      "word": "lifting",
+      "frequency": 9
+    },
+    {
+      "word": "cleanse",
+      "frequency": 5
+    },
+    {
+      "word": "protect",
+      "frequency": 2
+    }
+  ]
+}

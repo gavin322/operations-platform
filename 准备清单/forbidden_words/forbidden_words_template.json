@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "description": "平台禁词黑名单",
+  "update_date": "2026-05-08",
+  "forbidden_categories": {
+    "absolute_words": {
+      "name": "绝对化词汇 - 严禁使用",
+      "words": [
+        "best", "better", "top", "top rated",
+        "number one", "#1", "no.1",
+        "perfect", "perfectly",
+        "highest", "lowest",
+        "first", "first class",
+        "ultimate", "ultra",
+        "exclusive", "only",
+        "100%", "100 percent",
+        "guaranteed", "guarantee",
+        "premium quality", "top quality",
+        "superior", "leading",
+        "world's best", "the best"
+      ]
+    },
+    "marketing_words": {
+      "name": "营销词汇 - 标题中严禁使用",
+      "words": [
+        "discount", "sale", "promo",
+        "free shipping", "free delivery",
+        "free gift", "gift with purchase",
+        "deal", "clearance", "hot deal",
+        "limited offer", "limited time",
+        "flash sale", "mega sale",
+        "x% off", "percent off",
+        "buy one get one", "bogof"
+      ]
+    },
+    "stock_info": {
+      "name": "库存信息 - 严禁使用",
+      "words": [
+        "in stock", "only x pieces",
+        "limited stock", "low stock",
+        "last one", "selling fast",
+        "out of stock", "restock"
+      ]
+    },
+    "medical_claims": {
+      "name": "医疗宣称 - 严禁使用",
+      "words": [
+        "cure", "curing", "cured",
+        "treat", "treating", "treatment",
+        "heal", "healing", "healed",
+        "medicine", "medicated",
+        "therapeutic", "remedy",
+        "diagnose", "prevention of disease",
+        "kill bacteria", "kill virus",
+        "antibacterial", "antimicrobial"
+      ],
+      "note": "除非有相关医疗资质认证"
+    },
+    "exaggerated_claims": {
+      "name": "夸大宣称 - 需小心使用",
+      "words": [
+        "miracle", "miraculous",
+        "instant", "immediate",
+        "overnight", "same day",
+        "permanent", "forever",
+        "scientifically proven", "clinically proven",
+        "dermatologist recommended", "dermatologist tested"
+      ],
+      "note": "需要有相关证明才能使用"
+    },
+    "restricted_beauty_claims": {
+      "name": "美妆受限宣称",
+      "words": [
+        "whitening", "bleach", "lightening",
+        "skin bleaching", "skin whitening",
+        "remove wrinkles permanently",
+        "erase fine lines", "remove dark spots permanently"
+      ],
+      "note": "部分市场（如欧美）严格限制美白类宣称"
+    }
+  },
+  "symbol_restrictions": {
+    "name": "符号使用限制",
+    "rules": [
+      "避免过度使用感叹号 (!)",
+      "避免使用特殊符号如 ★, ☆, →, ✓ 等",
+      "不要使用全大写单词（除了缩写如 SPF, VIP）",
+      "避免连续使用多个标点符号"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "absolute_words": [
+    "best",
+    "better",
+    "top",
+    "#1",
+    "number one",
+    "perfect",
+    "highest",
+    "lowest",
+    "first",
+    "ultimate",
+    "100%",
+    "guaranteed",
+    "premium quality",
+    "superior"
+  ],
+  "marketing_words": [
+    "discount",
+    "sale",
+    "promo",
+    "free shipping",
+    "free gift",
+    "deal",
+    "limited offer",
+    "flash sale"
+  ],
+  "stock_info": [
+    "in stock",
+    "only x pieces",
+    "limited stock",
+    "last one"
+  ],
+  "medical_claims": [
+    "cure",
+    "treat",
+    "heal",
+    "medicine",
+    "therapeutic",
+    "remedy"
+  ]
+}
