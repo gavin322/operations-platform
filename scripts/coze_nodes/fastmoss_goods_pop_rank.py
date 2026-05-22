@@ -10,6 +10,19 @@ REFERER_PARAM_KEYS = ['region', 'page', 'l1_cid', 'l2_cid', 'l3_cid', 'is_cross_
 INPUT_SCHEMA = {'request_params': [{'name': 'page', 'example': '1', 'description': '页码。'}, {'name': 'pagesize', 'example': '10', 'description': '每页数量。'}, {'name': 'order', 'example': '4,2', 'description': '排序字段和排序方向。'}, {'name': 'region', 'example': 'US', 'description': '国家/地区编码。'}, {'name': 'l1_cid', 'example': '14', 'description': '一级类目 ID。'}, {'name': 'l2_cid', 'example': '849800', 'description': '二级类目 ID。'}, {'name': 'l3_cid', 'example': '805648', 'description': '三级类目 ID。'}, {'name': 'is_cross_border', 'example': '1', 'description': '是否跨境筛选。'}, {'name': '_time', 'example': '1779069568', 'description': '请求时间戳，通常参与签名校验。'}, {'name': 'cnonce', 'example': '36685450', 'description': '客户端随机数，通常参与签名校验。'}], 'extra_inputs': [{'name': 'headers', 'required': False, 'description': 'Extra request headers dict, merged into default headers. Cookie headers are ignored.'}, {'name': 'referer', 'required': False, 'description': 'Custom referer. If omitted, the script builds one from request params.'}, {'name': 'timeout', 'required': False, 'description': 'Request timeout seconds. Default is 30.'}, {'name': 'query_params', 'required': False, 'description': 'Dict used to override or append query parameters in bulk.'}]}
 COMMON_HEADERS = [{'name': 'fm-sign', 'description': '接口签名，通常和 query 参数、_time、cnonce 等一起校验。'}, {'name': 'region', 'description': 'Header 中的地区值，建议与 query 参数 region 保持一致。'}, {'name': 'lang', 'description': '语言，例如 ZH_CN。'}, {'name': 'source', 'description': '请求来源，例如 pc。'}, {'name': 'referer', 'description': '对应榜单页面地址，通常与接口筛选条件保持一致。'}]
 OUTPUT_KEYS = ['product_cover_url', 'product_name', 'price', 'region', 'shop_name', 'shop_sold_count', 'category_name', 'commission_rate', 'total_sold_count', 'total_sale_amount', 'related_author_count', 'total_author_count', 'fastmoss_product_url', 'tiktok_product_url', 'fastmoss_shop_url', 'product_status', 'launch_time']
+LOOP_LIST_KEY = "pop_rank_list"
+LOOP_EXTRA_INPUTS = [
+    {"name": "cookie", "required": False, "description": "Cookie header value."},
+    {"name": LOOP_LIST_KEY, "required": False, "description": "Accumulated result list for Coze loop."},
+    {"name": "page", "required": False, "description": "Zero-based loop index; actual request page is index + 1."},
+]
+_extra_inputs = INPUT_SCHEMA.setdefault("extra_inputs", [])
+_extra_input_names = {
+    item.get("name") for item in _extra_inputs if isinstance(item, dict)
+}
+for _item in LOOP_EXTRA_INPUTS:
+    if _item["name"] not in _extra_input_names:
+        _extra_inputs.append(_item)
 import hashlib
 import json
 import random
@@ -67,12 +80,20 @@ def build_query_params(input_params):
         if normalized is not None:
             query_params[key] = normalized
 
-    nested_params = input_params.get("query_params") or input_params.get("request_params") or {}
-    if isinstance(nested_params, dict):
+    nested_params = {}
+    for key in ("input", "request_params", "query_params"):
+        val = input_params.get(key)
+        if isinstance(val, dict):
+            nested_params.update(val)
+
+    if nested_params:
         for key, value in nested_params.items():
             normalized = normalize_value(value)
             if key in ("page", "pagesize"):
-                query_params[key] = normalized or ("1" if key == "page" else "10")
+                if input_params.get(key) is not None:
+                    continue
+                if normalized:
+                    query_params[key] = normalized
             elif normalized is None:
                 query_params.pop(key, None)
             else:
@@ -117,6 +138,10 @@ def build_headers(input_params, query_params, sign):
         "source": str(input_params.get("source") or "pc"),
         "user-agent": str(input_params.get("user_agent") or DEFAULT_USER_AGENT),
     }
+
+    cookie = input_params.get("cookie")
+    if cookie:
+        headers["cookie"] = str(cookie)
 
     extra_headers = input_params.get("headers") or {}
     if isinstance(extra_headers, dict):
@@ -245,23 +270,24 @@ def build_tiktok_product_url(product_id, region):
 def map_status(value):
     if value is None:
         return None
-    return "??" if str(value) == "0" else "??/???"
+    return "on_sale" if str(value) == "0" else "off_shelf"
 
 
 def compute_special_value(item, excel_title, api_title, index):
+    output_key = OUTPUT_KEYS[index] if index < len(OUTPUT_KEYS) else ""
     product_id = first_value(item, "product_id / product.product_id / id")
     seller_id = first_value(item, "shop_info.seller_id / seller_id")
     region = first_value(item, "region / product.region")
 
-    if api_title == "??????" or excel_title == "??":
+    if output_key == "rank":
         return index + 1
-    if "????" in excel_title:
+    if output_key == "product_status":
         return map_status(first_value(item, api_title))
-    if "FastMoss" in excel_title and "????" in excel_title:
+    if output_key == "fastmoss_product_url":
         return build_fastmoss_product_url(product_id)
-    if "FastMoss" in excel_title and "??" in excel_title:
+    if output_key == "fastmoss_shop_url":
         return build_fastmoss_shop_url(seller_id)
-    if "TikTok" in excel_title and "??" in excel_title:
+    if output_key == "tiktok_product_url":
         return first_value(item, api_title) or build_tiktok_product_url(product_id, region)
     return None
 
@@ -284,27 +310,62 @@ def map_item(item, index):
     return mapped
 
 
+def looks_like_record(item):
+    if not isinstance(item, dict):
+        return False
+    record_keys = {
+        "product_id",
+        "title",
+        "cover",
+        "img",
+        "real_price",
+        "price",
+        "sold_count",
+        "sale_amount",
+        "total_sold_count",
+        "shop_info",
+        "video_url",
+        "aweme_url",
+        "play_count",
+        "product",
+        "video",
+    }
+    return any(key in item for key in record_keys)
+
+
+def find_first_record_list(value):
+    if isinstance(value, list):
+        if not value:
+            return value
+        if any(looks_like_record(item) for item in value):
+            return value
+        for item in value:
+            nested = find_first_record_list(item)
+            if nested:
+                return nested
+        return []
+    if isinstance(value, dict):
+        preferred_keys = ("list", "rows", "items", "records", "data", "result")
+        for key in preferred_keys:
+            if key in value:
+                nested = find_first_record_list(value[key])
+                if nested or (nested == [] and isinstance(value[key], list)):
+                    return nested
+        for nested_value in value.values():
+            nested = find_first_record_list(nested_value)
+            if nested:
+                return nested
+    return []
+
+
 def find_records(payload):
     if isinstance(payload, list):
-        return payload
+        return payload if any(looks_like_record(item) for item in payload) else []
     if not isinstance(payload, dict):
         return []
-
-    for path in (
-        "data.list",
-        "data.data",
-        "data.items",
-        "data.records",
-        "data",
-        "list",
-        "items",
-        "records",
-    ):
-        value = get_nested_value(payload, path)
-        if isinstance(value, list):
-            return value
-
-    return [payload]
+    if looks_like_record(payload):
+        return [payload]
+    return find_first_record_list(payload)
 
 
 def build_message(response):
@@ -313,10 +374,33 @@ def build_message(response):
     return response.get("error") or response.get("text") or "request failed"
 
 
-def build_output(response):
+def find_total_count(payload):
+    if not isinstance(payload, dict):
+        return None
+    for key in ("total_count", "total", "count"):
+        if key in payload and payload[key] is not None:
+            return payload[key]
+    data = payload.get("data")
+    if isinstance(data, dict):
+        for key in ("total_count", "total", "count"):
+            if key in data and data[key] is not None:
+                return data[key]
+    return None
+
+
+def build_output(response, loop_list=None, active_page=None):
     payload = response.get("json")
     records = find_records(payload)
     data = [map_item(item, index) for index, item in enumerate(records)]
+
+    total_count = find_total_count(payload)
+    if total_count is None:
+        total_count = len(data)
+
+    if not isinstance(loop_list, list):
+        loop_list = []
+    loop_list.extend(data)
+
     if isinstance(payload, dict):
         message = payload.get("message") or payload.get("msg") or build_message(response)
     else:
@@ -324,6 +408,9 @@ def build_output(response):
     return {
         "status": response.get("status_code"),
         "message": message,
+        "total_count": total_count,
+        "page": active_page,
+        LOOP_LIST_KEY: loop_list,
         "data": data,
         "raw": payload if payload is not None else response.get("text"),
     }
@@ -331,6 +418,14 @@ def build_output(response):
 
 async def main(args: Args) -> Output:
     input_params = args.params
+
+    explicit_page = input_params.get("page")
+    if explicit_page is not None:
+        try:
+            input_params["page"] = str(int(explicit_page) + 1)
+        except (ValueError, TypeError):
+            pass
+
     query_params = build_query_params(input_params)
     query_string = build_query_string(query_params)
     sign = fm_sign(query_string)
@@ -338,5 +433,8 @@ async def main(args: Args) -> Output:
     headers = build_headers(input_params, query_params, sign)
     timeout = int(input_params.get("timeout") or 30)
 
+    loop_list = input_params.get(LOOP_LIST_KEY)
+    active_page = query_params.get("page")
+
     response = request_api(url, headers, timeout)
-    return build_output(response)
+    return build_output(response, loop_list, active_page)

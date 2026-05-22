@@ -1,13 +1,10 @@
-# ????????? 'args' ?????????????? 'ret' ????
-# ?????? FastMoss?销量榜?????????????????
-# fm-sign ????? scripts/fast_moss/gen_curl.py ?????
 
 API_INFO = {'name': '销量榜', 'method': 'GET', 'path': '/api/goods/saleRank', 'doc_section': '# 销量榜', 'request_params': [{'name': 'page', 'example': '1', 'description': '页码。'}, {'name': 'pagesize', 'example': '10', 'description': '每页数量。'}, {'name': 'order', 'example': '1,2', 'description': '排序字段和排序方向。'}, {'name': 'region', 'example': 'US', 'description': '国家/地区编码。'}, {'name': 'date_type', 'example': '2', 'description': '时间维度类型。'}, {'name': 'date_value', 'example': '2026-20', 'description': '时间值，示例表示 2026 年第 20 周。'}, {'name': 'l1_cid', 'example': '14', 'description': '一级类目 ID。'}, {'name': 'is_cross_border', 'example': '1', 'description': '是否跨境筛选。'}, {'name': 'l2_cid', 'example': '849800', 'description': '二级类目 ID。'}, {'name': 'l3_cid', 'example': '805648', 'description': '三级类目 ID。'}, {'name': '_time', 'example': '1779069465', 'description': '请求时间戳，通常参与签名校验。'}, {'name': 'cnonce', 'example': '64368144', 'description': '客户端随机数，通常参与签名校验。'}], 'response_mapping': [{'excel_title': '商品名称', 'api_title': 'title', 'description': '直接取商品标题。'}, {'excel_title': '商品ID', 'api_title': 'product_id', 'description': '直接取商品 ID。'}, {'excel_title': '商品图片', 'api_title': 'cover', 'description': '直接取商品图片 URL。'}, {'excel_title': '店铺名', 'api_title': 'shop_info.name', 'description': '直接取店铺名称。'}, {'excel_title': '商品售价', 'api_title': 'real_price', 'description': '直接取展示售价。'}, {'excel_title': '国家/地区', 'api_title': 'region', 'description': '直接取国家/地区编码。'}, {'excel_title': '商品分类', 'api_title': 'all_category_name / category_name', 'description': '优先取完整分类路径并拼接。'}, {'excel_title': '佣金比例', 'api_title': 'commission_rate_show / commission_rate', 'description': '优先取展示值。'}, {'excel_title': '销量', 'api_title': 'sold_count', 'description': '直接取榜单周期内销量。'}, {'excel_title': '销量环比', 'api_title': 'sold_count_inc_rate_show / sold_count_inc_rate', 'description': '优先取展示值。'}, {'excel_title': '总销量', 'api_title': 'total_sold_count', 'description': '直接取累计销量。'}, {'excel_title': '总销售额', 'api_title': 'total_sale_amount', 'description': '直接取累计销售额。'}, {'excel_title': '销售额', 'api_title': 'sale_amount', 'description': '直接取榜单周期内销售额。'}, {'excel_title': '预估商品上架时间', 'api_title': 'launch_time', 'description': '直接取上架时间。'}, {'excel_title': '店铺总销量', 'api_title': 'shop_info.sold_count', 'description': '直接取店铺累计销量。'}, {'excel_title': 'FastMoss 商品详情页', 'api_title': 'product_id', 'description': '拼接 FastMoss 商品详情页 URL。'}, {'excel_title': 'TikTok 官网商品详情页', 'api_title': 'detail_url', 'description': '直接取 TikTok 商品落地页。'}, {'excel_title': 'FastMoss 店铺详情页', 'api_title': 'shop_info.seller_id', 'description': '拼接 FastMoss 店铺详情页 URL。'}, {'excel_title': '商品状态', 'api_title': 'off_shelves', 'description': '0 转为在售，其他值按接口状态映射。'}]}
 ENDPOINT = '/api/goods/saleRank'
 DEFAULT_QUERY_PARAMS = {'page': '1', 'pagesize': '10', 'order': '1,2', 'region': 'US', 'date_type': '2', 'date_value': '2026-20', 'l1_cid': '14', 'is_cross_border': '1', 'l2_cid': '849800', 'l3_cid': '805648'}
 REFERER_PATH = '/zh/e-commerce/saleslist'
 REFERER_PARAM_KEYS = ['region', 'date_type', 'date_value', 'page', 'l1_cid', 'is_cross_border', 'l2_cid', 'l3_cid']
-INPUT_SCHEMA = {'request_params': [{'name': 'page', 'example': '1', 'description': '页码。'}, {'name': 'pagesize', 'example': '10', 'description': '每页数量。'}, {'name': 'order', 'example': '1,2', 'description': '排序字段和排序方向。'}, {'name': 'region', 'example': 'US', 'description': '国家/地区编码。'}, {'name': 'date_type', 'example': '2', 'description': '时间维度类型。'}, {'name': 'date_value', 'example': '2026-20', 'description': '时间值，示例表示 2026 年第 20 周。'}, {'name': 'l1_cid', 'example': '14', 'description': '一级类目 ID。'}, {'name': 'is_cross_border', 'example': '1', 'description': '是否跨境筛选。'}, {'name': 'l2_cid', 'example': '849800', 'description': '二级类目 ID。'}, {'name': 'l3_cid', 'example': '805648', 'description': '三级类目 ID。'}, {'name': '_time', 'example': '1779069465', 'description': '请求时间戳，通常参与签名校验。'}, {'name': 'cnonce', 'example': '64368144', 'description': '客户端随机数，通常参与签名校验。'}], 'extra_inputs': [{'name': 'headers', 'required': False, 'description': 'Extra request headers dict, merged into default headers. Cookie headers are ignored.'}, {'name': 'referer', 'required': False, 'description': 'Custom referer. If omitted, the script builds one from request params.'}, {'name': 'timeout', 'required': False, 'description': 'Request timeout seconds. Default is 30.'}, {'name': 'query_params', 'required': False, 'description': 'Dict used to override or append query parameters in bulk.'}]}
+INPUT_SCHEMA = {'request_params': [{'name': 'page', 'example': '1', 'description': '页码。'}, {'name': 'pagesize', 'example': '10', 'description': '每页数量。'}, {'name': 'order', 'example': '1,2', 'description': '排序字段和排序方向。'}, {'name': 'region', 'example': 'US', 'description': '国家/地区编码。'}, {'name': 'date_type', 'example': '2', 'description': '时间维度类型。'}, {'name': 'date_value', 'example': '2026-20', 'description': '时间值，示例表示 2026 年第 20 周。'}, {'name': 'l1_cid', 'example': '14', 'description': '一级类目 ID。'}, {'name': 'is_cross_border', 'example': '1', 'description': '是否跨境筛选。'}, {'name': 'l2_cid', 'example': '849800', 'description': '二级类目 ID。'}, {'name': 'l3_cid', 'example': '805648', 'description': '三级类目 ID。'}, {'name': '_time', 'example': '1779069465', 'description': '请求时间戳，通常参与签名校验。'}, {'name': 'cnonce', 'example': '64368144', 'description': '客户端随机数，通常参与签名校验。'}], 'extra_inputs': [{'name': 'headers', 'required': False, 'description': 'Extra request headers dict, merged into default headers. Cookie headers are ignored.'}, {'name': 'referer', 'required': False, 'description': 'Custom referer. If omitted, the script builds one from request params.'}, {'name': 'timeout', 'required': False, 'description': 'Request timeout seconds. Default is 30.'}, {'name': 'query_params', 'required': False, 'description': 'Dict used to override or append query parameters in bulk.'}, {'name': 'sale_rank_list', 'required': False, 'description': '用于累积结果的数组列表。'}, {'name': 'page', 'required': False, 'description': '显式指定页码（通常对接循环节点的 index）。'}]}
 COMMON_HEADERS = [{'name': 'fm-sign', 'description': '接口签名，通常和 query 参数、_time、cnonce 等一起校验。'}, {'name': 'region', 'description': 'Header 中的地区值，建议与 query 参数 region 保持一致。'}, {'name': 'lang', 'description': '语言，例如 ZH_CN。'}, {'name': 'source', 'description': '请求来源，例如 pc。'}, {'name': 'referer', 'description': '对应榜单页面地址，通常与接口筛选条件保持一致。'}]
 OUTPUT_KEYS = ['product_name', 'product_id', 'product_image', 'shop_name', 'product_price', 'region', 'category_name', 'commission_rate', 'sold_count', 'sold_count_inc_rate', 'total_sold_count', 'total_sale_amount', 'sale_amount', 'launch_time', 'shop_sold_count', 'fastmoss_product_url', 'tiktok_product_url', 'fastmoss_shop_url', 'product_status']
 import hashlib
@@ -67,12 +64,22 @@ def build_query_params(input_params):
         if normalized is not None:
             query_params[key] = normalized
 
-    nested_params = input_params.get("query_params") or input_params.get("request_params") or {}
-    if isinstance(nested_params, dict):
+    # 聚合嵌套参数，支持多种常用 Key，优先级由低到高
+    nested_params = {}
+    for key in ("input", "request_params", "query_params"):
+        val = input_params.get(key)
+        if isinstance(val, dict):
+            nested_params.update(val)
+
+    if nested_params:
         for key, value in nested_params.items():
             normalized = normalize_value(value)
             if key in ("page", "pagesize"):
-                query_params[key] = normalized or ("1" if key == "page" else "10")
+                # 如果顶级参数中已经定义了该字段（显式传入），则忽略嵌套字典里的值
+                if input_params.get(key) is not None:
+                    continue
+                if normalized:
+                    query_params[key] = normalized
             elif normalized is None:
                 query_params.pop(key, None)
             else:
@@ -117,6 +124,10 @@ def build_headers(input_params, query_params, sign):
         "source": str(input_params.get("source") or "pc"),
         "user-agent": str(input_params.get("user_agent") or DEFAULT_USER_AGENT),
     }
+
+    cookie = input_params.get("cookie")
+    if cookie:
+        headers["cookie"] = str(cookie)
 
     extra_headers = input_params.get("headers") or {}
     if isinstance(extra_headers, dict):
@@ -342,10 +353,33 @@ def build_message(response):
     return response.get("error") or response.get("text") or "request failed"
 
 
-def build_output(response):
+def find_total_count(payload):
+    if not isinstance(payload, dict):
+        return None
+    for key in ("total_count", "total", "count"):
+        if key in payload and payload[key] is not None:
+            return payload[key]
+    data = payload.get("data")
+    if isinstance(data, dict):
+        for key in ("total_count", "total", "count"):
+            if key in data and data[key] is not None:
+                return data[key]
+    return None
+
+
+def build_output(response, sale_rank_list=None, active_page=None):
     payload = response.get("json")
     records = find_records(payload)
     data = [map_item(item, index) for index, item in enumerate(records)]
+
+    total_count = find_total_count(payload)
+    if total_count is None:
+        total_count = len(data)
+
+    if not isinstance(sale_rank_list, list):
+        sale_rank_list = []
+    sale_rank_list.extend(data)
+
     if isinstance(payload, dict):
         message = payload.get("message") or payload.get("msg") or build_message(response)
     else:
@@ -353,6 +387,9 @@ def build_output(response):
     return {
         "status": response.get("status_code"),
         "message": message,
+        "total_count": total_count,
+        "page": active_page,
+        "sale_rank_list": sale_rank_list,
         "data": data,
         "raw": payload if payload is not None else response.get("text"),
     }
@@ -360,6 +397,17 @@ def build_output(response):
 
 async def main(args: Args) -> Output:
     input_params = args.params
+    
+    # 支持外部直接传入 page 参数来覆盖默认分页逻辑
+    # 针对 Coze 循环 index 从 0 开始的情况，自动执行 +1 处理
+    explicit_page = input_params.get("page")
+    if explicit_page is not None:
+        try:
+            # 设置顶级参数，它将具有最高优先级，并覆盖嵌套字典（如 input）中的分页字段
+            input_params["page"] = str(int(explicit_page) + 1)
+        except (ValueError, TypeError):
+            pass
+
     query_params = build_query_params(input_params)
     query_string = build_query_string(query_params)
     sign = fm_sign(query_string)
@@ -367,5 +415,8 @@ async def main(args: Args) -> Output:
     headers = build_headers(input_params, query_params, sign)
     timeout = int(input_params.get("timeout") or 30)
 
+    sale_rank_list = input_params.get("sale_rank_list")
+    active_page = query_params.get("page")
+
     response = request_api(url, headers, timeout)
-    return build_output(response)
+    return build_output(response, sale_rank_list, active_page)
